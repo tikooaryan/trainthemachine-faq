@@ -13,18 +13,12 @@
 
 <p align="center"><img src="docs/live-hero.jpg" alt="Top of the page with the 3D bias lab" width="49%"> <img src="docs/live-answer-video.jpg" alt="An open answer with its video" width="49%"></p>
 
+<p align="center"><img src="docs/live-mobile.jpg" alt="On a phone: the top of the page, and a live 3D scene inside an answer" width="62%"><br><sub>On a phone: the top of the page, and a live 3D scene inside an answer.</sub></p>
+
 - **A bias lab at the top.** Train a tiny model on happy yellow faces and sad blue faces, then show it a blue smiling face. It says "sad", very sure. The model and test face are clay 3D; the face nods when the model is right and shakes its head when it's wrong.
 - **Eleven answers**, each built the same way:
 
-```mermaid
-flowchart TD
-  Q[Question] --> L[Lead line: the answer in one sentence]
-  L --> V[Narrated video, about a minute]
-  V --> T[The full answer, in the voice of Train the Machine's blog]
-  T --> S[Now try it yourself: a live 3D scene]
-  S --> P[Pause and reflect: one question to ask]
-  P --> C[Button to the right page on trainthemachine.com]
-```
+<p align="center"><img src="docs/diagram-answer.png" alt="How each answer is built: question, lead line, narrated video, full answer, live 3D scene, pause and reflect, button to trainthemachine.com" width="72%"></p>
 
 | # | Question | For | Video | 3D scene |
 |---|---|---|---|---|
@@ -52,18 +46,14 @@ flowchart TD
 
 They look like clay because of how they're drawn, not because of models or textures:
 
-```mermaid
-flowchart LR
-  A["Scene described as maths<br/>(rounded boxes, spheres)"] --> B["Graphics chip traces<br/>one ray per pixel"]
-  B --> C["Soft shadows + contact shading<br/>= the clay look"]
-  C --> D[Canvas]
-  E["Labels and buttons<br/>(normal web text)"] -->|pinned to 3D positions| D
-```
+<p align="center"><img src="docs/diagram-3d.png" alt="How the clay look is made: scene described as maths, graphics chip traces one ray per pixel, soft shadows and contact shading, canvas, with web-text labels pinned on top" width="100%"></p>
 
 - **No libraries, about 52 KB of source** for the engine and all scenes. Sharp on any screen, because nothing is a picture.
 - **Light on phones.** A scene runs only while its answer is open and it's on or near the screen; it redraws only while something moves; it lowers its own resolution if a device is slow. It respects "reduce motion".
 - **Self-healing.** If the browser takes the graphics away (low memory, sleep, driver reset), the scene rebuilds itself; if it can't, it restarts with a fresh canvas. If the bias lab's 3D fails, it falls back to a flat version, so nothing is ever blank.
 - Words and numbers are real HTML on top of the canvas, so they stay crisp and screen readers can read them.
+
+<p align="center"><img src="docs/live-3d-scene.jpg" alt="The taxi-fare scene on the live page, with its time slider and switch" width="80%"><br><sub>On the live page: with "Teach it the time of day" switched on, the AI guesses ₹329 for a 6:30 pm ride that really costs ₹325.</sub></p>
 
 ## The videos
 
@@ -71,16 +61,7 @@ flowchart LR
 
 Eleven narrated explainers, 1–1.75 minutes each, 1080p, with phrase subtitles. Each script is drawn from the approved written answer.
 
-```mermaid
-flowchart LR
-  A[Script from the approved answer] --> B["AI voice<br/>(Kokoro TTS, warm and slow)"]
-  B --> C[Scene timing from the real voice lengths]
-  C --> D["Frames drawn in Python<br/>1920×1080, 30 fps"]
-  D --> E[ffmpeg H.264]
-  B --> F["Voice + soft music,<br/>loudness −16 LUFS"]
-  E --> G[MP4 with subtitles]
-  F --> G
-```
+<p align="center"><img src="docs/diagram-video.png" alt="How the videos are made: script from the approved answer, AI voice, scene timing from the voice, frames drawn in Python, ffmpeg, voice plus soft music, MP4 with subtitles" width="100%"></p>
 
 Videos load only when someone taps play, so the page itself stays light (128 KB of HTML, CSS and JavaScript).
 
@@ -92,13 +73,7 @@ Videos load only when someone taps play, so the page itself stays light (128 KB 
 
 ## How it's delivered
 
-```mermaid
-flowchart LR
-  A["Source page<br/>(answers, videos, 3D)"] -->|"build.py: pre-render answers, structured data"| B[Release build]
-  B -->|release.py| C["This repo<br/>(preview, noindex)"]
-  C -->|every push to main| D["Vercel<br/>trainthemachine-faq.vercel.app"]
-  B -->|zip| E["Drop-in folder for<br/>trainthemachine.com/faq/"]
-```
+<p align="center"><img src="docs/diagram-deploy.png" alt="How the site is delivered: source page, release build, this repo, Vercel on every push to main, and a drop-in folder for trainthemachine.com/faq/" width="100%"></p>
 
 ## What's in this repo
 
