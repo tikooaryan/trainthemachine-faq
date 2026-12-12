@@ -43,4 +43,4 @@ Paths inside the scripts point to the build machine (`/home/claude/...`); change
 | `build_test.py` | Joins `clay.js` + scenes into one script and builds a test page with every scene. |
 | `embed.py` | Inlines that script and CSS into the source page. |
 | `build.py` | Pre-renders all answers into the HTML (so search engines and AI crawlers read them without JavaScript), adds FAQPage structured data and meta tags, strips the internal review section. |
-| `release.py` | Produces the two versions: the Vercel preview (noindex) and the drop-in folder for `trainthemachine.com/faq/` (canonical), with icons and the link-preview image. |
+| `release.py` | Produces the two versions: the Vercel preview (noindex) and the drop-in folder for `trainthemachine.com/faq/` (canonical), with the link-preview image. The drop-in uses the site's own icons; the preview carries copies. |

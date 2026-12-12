@@ -14,11 +14,21 @@ TITLE = 'Train the Machine FAQ'
 DESC = ('Answers for parents, teachers and schools: how Train the Machine teaches Classes 6–8 how AI works '
         'by training real models in the browser, with no coding, mapped to CBSE and ICSE.')
 
+# On trainthemachine.com the page uses the site's own icons, the same links as its other pages.
+SITE_ICONS = [
+    '<link rel="icon" href="/static/favicon.png" type="image/png" sizes="300x300">',
+    '<link rel="icon" href="/static/js/images/website%20artifacts/train-the-machine-icon-final.svg" type="image/svg+xml">',
+    '<link rel="apple-touch-icon" href="/static/favicon.png">',
+]
+# The Vercel preview has no /static/ folder, so it carries its own copies.
+OWN_ICONS = [
+    '<link rel="icon" href="favicon.svg" type="image/svg+xml">',
+    '<link rel="icon" href="favicon.ico" sizes="any">',
+    '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
+]
+
 def head_tags(base, preview):
-    t = [
-        '<link rel="icon" href="favicon.svg" type="image/svg+xml">',
-        '<link rel="icon" href="favicon.ico" sizes="any">',
-        '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
+    t = (OWN_ICONS if preview else SITE_ICONS) + [
         '<meta property="og:site_name" content="Train the Machine">',
         f'<meta property="og:image:width" content="1200">',
         f'<meta property="og:image:height" content="630">',
@@ -39,7 +49,7 @@ def variant(src, base, preview):
         s = re.sub(r'<link rel="canonical" href="[^"]*">\n?', '', s)
         if 'name="robots"' not in s:
             s = s.replace('<meta name="theme-color" content="#ffffff">', '<meta name="theme-color" content="#ffffff">\n<meta name="robots" content="noindex">', 1)
-    assert s.count('og.jpg') >= 2 and 'favicon.svg' in s
+    assert s.count('og.jpg') >= 2 and ('favicon.svg' in s if preview else '/static/favicon.png' in s)
     return s
 
 NOT_FOUND = '''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -80,7 +90,9 @@ if __name__ == '__main__':
     open(f'{SITE}/faq/index.html', 'w').write(variant(base_src, 'https://trainthemachine.com/faq/', preview=False))
     os.makedirs(f'{SITE}/faq/media', exist_ok=True)
     for f in os.listdir('/home/claude/faqpage/media'): shutil.copy(f'/home/claude/faqpage/media/{f}', f'{SITE}/faq/media/{f}')
-    for a in ASSETS: shutil.copy(f'{SITE}/assets/{a}', f'{SITE}/faq/{a}')
+    shutil.copy(f'{SITE}/assets/og.jpg', f'{SITE}/faq/og.jpg')
+    for a in ASSETS:
+        if a != 'og.jpg' and os.path.exists(f'{SITE}/faq/{a}'): os.remove(f'{SITE}/faq/{a}')
     # 2) Vercel preview (repo)
     open(f'{REPO}/index.html', 'w').write(variant(base_src, 'https://trainthemachine-faq.vercel.app/', preview=True))
     os.makedirs(f'{REPO}/media', exist_ok=True)
