@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ briefing | Train the Machine</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="What we built for the Train the Machine FAQ, what Bing sees on the site today, and the decisions to make before the 25 December launch.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Train the Machine · FAQ briefing">
+<meta property="og:description" content="What we built, what Bing sees, and seven decisions before launch. Tap your choices and send them back.">
+<meta property="og:url" content="https://trainthemachine-faq.vercel.app/brief/">
+<meta property="og:image" content="https://trainthemachine-faq.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Work+Sans:wght@300..700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#1f2129;--mute:#5d6270;--soft:#8a8fa0;--acc:#4c5fd6;--acc2:#6b7fe8;--tint:#f4f5fd;--line:#e6e8f2;--ok:#0a8f45;--okbg:#e9f7ef;--bad:#c62828;--badbg:#fdecec;--amb:#b26a00;--ambbg:#fff4e0;
+--f-d:"Fraunces",Georgia,serif;--f-b:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-h:"Caveat",cursive;--f-m:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--ma:#7c4dbd;--mabg:#f3ecfb;--ar:#2f6fd6;--arbg:#eaf1fc;--dv:#b26a00;--dvbg:#fff4e0;--r:22px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--f-b);-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--f-d);font-weight:500;letter-spacing:-.015em;line-height:1.15;margin:0}
+h1{font-size:clamp(2.3rem,1.6rem + 3.2vw,4rem)}
+h2{font-size:clamp(1.8rem,1.4rem + 1.8vw,2.7rem)}
+h3{font-size:1.3rem}
+p{margin:0 0 .9em}
+.mono{font-family:var(--f-m);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.hand{font-family:var(--f-h);color:var(--acc);font-size:1.5rem;line-height:1.1}
+.lead{font-size:1.15rem;color:var(--mute);max-width:42em}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:300;font-size:1.15rem;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand svg{flex:none}
+.chap{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.chap::-webkit-scrollbar{display:none}
+.chap a{font-size:.84rem;color:var(--mute);text-decoration:none;padding:7px 10px;border-radius:999px;white-space:nowrap}
+.chap a:hover{color:var(--ink);background:var(--tint)}
+.chap a.on{color:#fff;background:var(--ink)}
+.count{font:600 .8rem var(--f-b);background:var(--ink);color:#fff;border-radius:999px;padding:7px 12px;white-space:nowrap}
+.count b{color:#ffd60a}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--acc);width:0}
+@media(max-width:860px){.chap a span{display:none}.chap a{padding:7px 9px}}
+@media(max-width:560px){.chap{display:none}.count{margin-left:auto}.brand .bt{font-size:1rem}}
+
+
+/* hero */
+.hero{padding:56px 0 30px}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center}
+@media(max-width:900px){.hero .grid{grid-template-columns:1fr}.hero{padding-top:34px}}
+.hero h1 em{font-style:italic;color:var(--acc)}
+.byline{margin:18px 0 22px;color:var(--mute);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:500;background:#fff}
+.chip i{width:9px;height:9px;border-radius:50%;flex:none}
+.chip.ok i{background:var(--ok)}.chip.wip i{background:#f2a900}.chip.todo i{background:#c9ccd8}
+.stage{position:relative;aspect-ratio:16/12;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:#fff}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .labels{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-100%);font:600 .78rem/1 var(--f-b);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 10px;white-space:nowrap;box-shadow:0 1px 2px rgba(20,24,40,.06)}
+.pin.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stage .hud{position:absolute;left:16px;top:14px;right:16px;display:flex;justify-content:space-between;pointer-events:none}
+.stage .hud span{font-family:var(--f-m);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.stage .cap{position:absolute;left:16px;right:16px;bottom:14px;font-size:.84rem;color:var(--mute);pointer-events:none;text-align:center}
+.stage.nogl canvas{display:none}
+.stage.nogl::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,var(--tint),#fff 70%)}
+@media(max-width:560px){.pin{font-size:.68rem;padding:5px 8px}.stage .cap{font-size:.74rem}}
+
+/* sections */
+section.ch{padding:70px 0 20px;scroll-margin-top:64px}
+.chhead{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:end;margin-bottom:26px}
+.chhead .no{font-family:var(--f-d);font-size:3.4rem;line-height:.85;color:var(--line);font-weight:600;grid-row:span 2}
+.chhead .mono{align-self:end}
+.chhead p{grid-column:1/-1;margin-top:10px}
+@media(max-width:560px){.chhead .no{font-size:2.4rem}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* glance */
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+@media(max-width:760px){.glance{grid-template-columns:repeat(2,1fr)}}
+.tile{border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;background:#fff}
+.tile b{display:block;font-family:var(--f-d);font-size:2.4rem;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.tile span{display:block;margin-top:8px;font-size:.88rem;color:var(--mute);line-height:1.4}
+
+/* bottom line */
+.bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.bcard{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:#fff;display:flex;flex-direction:column}
+.bcard h3{font-size:1.18rem;margin:6px 0 6px}
+.bcard p{color:var(--mute);font-size:.97rem}
+.bcard .cav{margin-top:auto;border-top:1px dashed var(--line);padding-top:10px;font-size:.88rem;color:var(--ink)}
+.bcard .cav b{color:var(--amb);font-weight:600}
+.bcard .ic{width:38px;height:38px;border-radius:12px;background:var(--tint);display:grid;place-items:center;color:var(--acc)}
+
+/* timeline */
+.tl{position:relative;margin-left:8px}
+.tl::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--acc),var(--line))}
+.ti{position:relative;display:grid;grid-template-columns:40px 1fr;gap:18px;margin-bottom:18px}
+.ti .dot{width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--acc);display:grid;place-items:center;color:var(--acc);z-index:1}
+.ti .card{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:#fff;transition:box-shadow .25s,transform .25s}
+.ti .card:hover{box-shadow:0 10px 30px -18px rgba(30,40,90,.35);transform:translateY(-2px)}
+.ti h3{margin:4px 0 8px}
+.ti .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.ti .two{grid-template-columns:1fr}}
+.ti .lbl{font-family:var(--f-m);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.ti .gives{background:var(--okbg);border-radius:14px;padding:10px 12px;font-size:.95rem}
+.ti .gives .lbl{color:var(--ok)}
+.ti p{font-size:.97rem;margin:0}
+.ti .links{margin-top:10px;font-size:.88rem}
+
+/* report */
+.why{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-bottom:22px}
+@media(max-width:800px){.why{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:#fff}
+.panel.tint{background:var(--tint);border-color:transparent}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.96rem}
+.checks li:last-child{border:0}
+.tick{width:22px;height:22px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;font-weight:700;font-size:.8rem;margin-top:2px}
+.chart{margin-top:6px}
+.row{display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;padding:5px 0;font-size:.9rem}
+.row .track{height:14px;background:#f1f2f7;border-radius:999px;overflow:hidden}
+.row .fill{height:100%;width:0;border-radius:999px;background:var(--acc);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.row.low .fill{background:var(--bad)}.row.na .fill{background:#c9ccd8}
+.row .v{font-variant-numeric:tabular-nums;text-align:right;color:var(--mute)}
+.row.low .v{color:var(--bad);font-weight:600}
+.note{font-size:.84rem;color:var(--mute);margin-top:10px}
+.gaps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+@media(max-width:760px){.gaps{grid-template-columns:1fr}}
+.gap{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:#fff}
+.sev{display:inline-block;font:600 .7rem var(--f-b);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+.sev.h{background:var(--badbg);color:var(--bad)}.sev.m{background:var(--ambbg);color:var(--amb)}.sev.l{background:#eef0f5;color:var(--mute)}
+.gap h3{font-size:1.12rem;margin:10px 0 6px}
+.gap p{font-size:.95rem;color:var(--mute)}
+.gap .fix{font-size:.93rem;color:var(--ink);margin:0}
+.gap .fix b{color:var(--ok)}
+.seg{display:flex;gap:3px;margin:10px 0 4px}
+.seg i{flex:1;height:10px;border-radius:3px;background:#e4e6ee}
+.seg i.y{background:var(--ok)}
+
+/* feedback */
+.fb{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}
+@media(max-width:800px){.fb{grid-template-columns:1fr}}
+.quote{font-family:var(--f-d);font-size:1.35rem;line-height:1.35;font-style:italic;margin:0 0 10px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:9px 0;font-size:.97rem}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 .8rem var(--f-b)}
+
+/* swot */
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.swot{grid-template-columns:1fr}}
+.q{border-radius:var(--r);padding:18px 18px 10px;border:1px solid var(--line)}
+.q.s{background:#f0f9f3;border-color:#d4eedd}.q.w{background:#fdf2f2;border-color:#f6d9d9}.q.o{background:#eef2fd;border-color:#d9e1fa}.q.t{background:#fff7ea;border-color:#f6e3c2}
+.q h3{display:flex;align-items:center;gap:10px;font-size:1.2rem;margin-bottom:8px}
+.q h3 span{font-family:var(--f-m);font-size:.66rem;letter-spacing:.1em;color:var(--soft);font-weight:400}
+.it{border-top:1px solid rgba(0,0,0,.06)}
+.it button{all:unset;box-sizing:border-box;display:flex;width:100%;gap:10px;align-items:flex-start;padding:10px 2px;cursor:pointer;font-size:.97rem;font-weight:500}
+.it button::after{content:"+";margin-left:auto;font-weight:400;color:var(--soft);transition:transform .2s}
+.it.open button::after{transform:rotate(45deg)}
+.it button:focus-visible{outline:3px solid var(--acc2);outline-offset:2px;border-radius:6px}
+.it .ev{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.it.open .ev{grid-template-rows:1fr}
+.it .ev>div{overflow:hidden;font-size:.92rem;color:var(--mute)}
+.it .ev>div>p{margin:0 0 10px}
+
+/* decisions */
+.dec{display:grid;gap:16px}
+.dcard{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:#fff;transition:border-color .2s}
+.dcard.done{border-color:#bfe8cf}
+.dtop{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dtop .dn{font-family:var(--f-m);font-size:.72rem;color:var(--soft);letter-spacing:.08em}
+.dtop h3{font-size:1.22rem;flex:1;min-width:220px}
+.dtop .by{font-size:.78rem;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.dcard>p{color:var(--mute);font-size:.95rem;margin:8px 0 12px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:820px){.opts{grid-template-columns:1fr}}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);border-radius:16px;padding:14px 14px 12px;background:#fff;display:flex;flex-direction:column;gap:6px;position:relative;transition:border-color .2s,background .2s,transform .15s}
+.opt:hover{border-color:var(--acc2)}
+.opt:active{transform:scale(.99)}
+.opt:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.opt b{font-size:.98rem;line-height:1.3;padding-right:20px}
+.opt span{font-size:.86rem;color:var(--mute);line-height:1.45}
+.opt .rec{align-self:flex-start;font:600 .66rem var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);background:var(--tint);border-radius:999px;padding:3px 8px}
+.opt::after{content:"";position:absolute;top:14px;right:14px;width:16px;height:16px;border-radius:50%;border:1.5px solid #c9ccd8}
+.opt[aria-pressed=true]{border-color:var(--ink);background:#fafbff}
+.opt[aria-pressed=true]::after{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 3px #fff}
+.why2{font-size:.86rem;color:var(--mute);margin-top:10px}
+.why2 b{color:var(--ink)}
+.send{position:sticky;bottom:14px;z-index:10;margin-top:22px;border-radius:var(--r);background:var(--ink);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 18px 40px -20px rgba(20,24,40,.6)}
+.send .pr{flex:1;min-width:200px}
+.send .pr small{display:block;color:#b9bdcc;font-size:.82rem}
+.send .meter{height:6px;background:rgba(255,255,255,.15);border-radius:999px;margin-top:8px;overflow:hidden}
+.send .meter i{display:block;height:100%;width:0;background:#ffd60a;transition:width .4s}
+.btn{border:0;border-radius:999px;padding:11px 18px;min-height:44px;font:600 .92rem var(--f-b);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.wa{background:#25d366;color:#0b2e17}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+@media(max-width:560px){.send{padding:12px 14px;gap:10px;flex-wrap:nowrap}.send .pr{min-width:0}.send .pr small{display:none}.send .btn{padding:9px 13px}.send .btn.ghost{display:none}}
+textarea{width:100%;min-height:80px;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;font:400 .95rem var(--f-b);resize:vertical}
+.preview{white-space:pre-wrap;font:400 .88rem/1.5 var(--f-b);background:var(--tint);border-radius:16px;padding:14px 16px;color:var(--ink);margin-top:10px}
+
+/* plan */
+.plan{display:grid;gap:10px}
+.day{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start;border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:#fff}
+.day.launch{background:var(--ink);color:#fff;border-color:var(--ink)}
+.day.launch .when{color:#ffd60a}
+.day.today{border-color:var(--acc);box-shadow:0 0 0 3px rgba(76,95,214,.12)}
+.when{font-family:var(--f-d);font-size:1.05rem;font-weight:600;line-height:1.2}
+.when small{display:block;font-family:var(--f-b);font-weight:400;font-size:.78rem;color:var(--soft)}
+.tasks{display:grid;gap:7px}
+.task{display:flex;gap:10px;align-items:baseline;font-size:.95rem}
+.who{flex:none;font:600 .7rem var(--f-b);border-radius:999px;padding:3px 9px;min-width:74px;text-align:center}
+.who.ma{background:var(--mabg);color:var(--ma)}.who.ar{background:var(--arbg);color:var(--ar)}.who.dv{background:var(--dvbg);color:var(--dv)}.who.all{background:#fff;color:var(--ink)}
+@media(max-width:560px){.day{grid-template-columns:1fr;gap:8px}.who{min-width:64px}}
+.legend2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.after{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.after div{border:1px dashed #c9ccd8;border-radius:16px;padding:14px;font-size:.93rem;color:var(--mute)}
+.after b{display:block;color:var(--ink);margin-bottom:4px}
+
+/* glossary */
+.gl{display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px}
+@media(max-width:700px){.gl{grid-template-columns:1fr}}
+.gl .it button{font-size:1rem}
+
+footer{margin-top:80px;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header class="bar">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Train the Machine briefing, back to top">
+   <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#8a8fa0" stroke-width="1.6"><path d="M7 8l18 8M7 8l18 16M7 16l18-8M7 16l18 16M7 24l18-16M7 24l18 0"/></g><circle cx="7" cy="8" r="3.4" fill="#4285f4"/><circle cx="7" cy="16" r="3.4" fill="#fbbc05"/><circle cx="7" cy="24" r="3.4" fill="#9c27b0"/><circle cx="25" cy="8" r="3.4" fill="#34a853"/><circle cx="25" cy="16" r="3.4" fill="#ea4335"/></svg>
+   <span class="bt">Train the Machine</span>
+  </a>
+  <nav class="chap" aria-label="Chapters">
+   <a href="#glance">0<span>&nbsp;In a minute</span></a>
+   <a href="#built">1<span>&nbsp;Built</span></a>
+   <a href="#bing">2<span>&nbsp;Bing report</span></a>
+   <a href="#voice">3<span>&nbsp;Voice</span></a>
+   <a href="#swot">4<span>&nbsp;SWOT</span></a>
+   <a href="#decide">5<span>&nbsp;Decide</span></a>
+   <a href="#plan">6<span>&nbsp;Plan</span></a>
+  </nav>
+  <span class="count" id="count"><b>–</b> days to launch</span>
+ </div>
+ <div class="prog" id="prog"></div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+ <div class="wrap grid">
+  <div>
+   <div class="mono">Briefing · FAQ, search and AI · 14 December 2026</div>
+   <h1 style="margin-top:14px">Where we are, what we found, and <em>what you decide next.</em></h1>
+   <p class="byline">For Vindhya ma’am · Prepared by Aryan Tikoo · About 8 minutes · Works on your phone</p>
+   <p class="lead">The FAQ is built and running on a preview link. Today I checked how Bing sees trainthemachine.com. Most of it is in good shape, with four gaps to fix. Seven decisions are waiting in Chapter 5. Tap your choices there and send them back to me in one go.</p>
+   <div class="chips" aria-label="Status">
+    <span class="chip ok"><i></i>FAQ built and tested</span>
+    <span class="chip ok"><i></i>Bing can read most pages</span>
+    <span class="chip wip"><i></i>Voice rewrite starting</span>
+    <span class="chip todo"><i></i>Not yet on your domain</span>
+   </div>
+  </div>
+  <figure class="stage" id="hero3d" style="margin:0" aria-label="Illustration: trainthemachine.com sending answers out to Google, Bing, Copilot and ChatGPT">
+   <canvas></canvas><div class="labels"></div>
+   <div class="hud"><span>Signal map</span><span id="hudT">Live</span></div>
+   <div class="cap">Search engines and AI assistants can only pass on what they can read.</div>
+  </figure>
+ </div>
+</section>
+
+<!-- 0 GLANCE -->
+<section class="ch" id="glance">
+ <div class="wrap">
+  <div class="chhead reveal"><div class="no">00</div><div class="mono">In a minute</div><h2>What Train the Machine gets</h2>
+   <p class="lead">Every benefit comes with an honest caveat. Nothing here is guaranteed, but all of it can be measured.</p></div>
+  <div class="glance reveal">
+   <div class="tile"><b data-n="11">0</b><span>answers to the questions parents, teachers and schools actually ask</span></div>
+   <div class="tile"><b data-n="11">0</b><span>narrated videos, about 14 minutes in total</span></div>
+   <div class="tile"><b data-n="9">0</b><span>hands-on 3D scenes: “Now try it yourself”</span></div>
+   <div class="tile"><b data-n="0" data-s="₹">₹0</b><span>spent on tools. It’s all code, reusable for more FAQs</span></div>
+  </div>
+  <div class="bl" style="margin-top:16px">
+   <div class="bcard reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
+    <h3>Found</h3><p>The answers sit in the page itself, with FAQ schema, so Google, Bing and AI assistants can read and quote them.</p>
+    <div class="cav"><b>Caveat:</b> being readable isn’t the same as being ranked or cited. That takes weeks, and depends on the answers being genuinely useful.</div></div>
+   <div class="bcard reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div>
+    <h3>Trusted</h3><p>A parent gets straight answers, plus a one-minute video, before paying anything. That removes the doubts that stop a sign-up.</p>
+    <div class="cav"><b>Caveat:</b> trust only works if it sounds like Train the Machine. Your “LLMish” feedback is the right fix (Chapter 3).</div></div>
+   <div class="bcard reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></div>
+    <h3>Shown, not told</h3><p>The FAQ itself lets visitors train and test small models. That proves “learn by doing” before they ever reach a course.</p>
+    <div class="cav"><b>Caveat:</b> 3D is heavier on old phones, so a scene only runs when its answer is open and on screen.</div></div>
+   <div class="bcard reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+    <h3>Measured</h3><p>Bing’s AI Performance report counts how often the site is cited in Copilot. Google Analytics can count visits that come from AI assistants.</p>
+    <div class="cav"><b>Caveat:</b> Bing shows citations but not clicks, and Analytics shows clicks but not citations. You need both together.</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 1 BUILT -->
+<section class="ch" id="built">
+ <div class="wrap">
+  <div class="chhead reveal"><div class="no">01</div><div class="mono">What we built</div><h2>Six pieces, in the order they happened</h2></div>
+  <div class="tl" id="tl"></div>
+ </div>
+</section>
+
+<!-- 2 BING -->
+<section class="ch" id="bing">
+ <div class="wrap">
+  <div class="chhead reveal"><div class="no">02</div><div class="mono">Report · checked 14 Dec 2026</div><h2>What Bing sees on trainthemachine.com</h2>
+   <p class="lead">I loaded the site the way a crawler does, before any JavaScript runs, and checked robots.txt, the sitemap and 10 main pages.</p></div>
+  <div class="why">
+   <div class="panel tint reveal">
+    <div class="mono" style="margin-bottom:8px">Why Bing, when Google is bigger?</div>
+    <p style="margin:0 0 10px">Microsoft Copilot builds its answers from Bing’s index. ChatGPT combines its own index with outside sources, and Bing is one of them. So Bing is a direct line into AI answers.</p>
+    <p style="margin:0;font-size:.92rem;color:var(--mute)">Google still brings most search traffic, so this doesn’t replace Search Console. It covers the door Search Console can’t see.</p>
+   </div>
+   <div class="panel reveal">
+    <div class="mono" style="margin-bottom:6px">Already good</div>
+    <ul class="checks">
+     <li><span class="tick">✓</span><span><b>robots.txt is clean.</b> Bing is allowed in, private areas like /admin/ and /learn/ are closed, and the sitemap is listed.</span></li>
+     <li><span class="tick">✓</span><span><b>Most pages are readable without JavaScript.</b> The homepage alone has about 1,300 words.</span></li>
+     <li><span class="tick">✓</span><span><b>No AI blockers.</b> No page carries the tags that keep content out of Copilot answers.</span></li>
+     <li><span class="tick">✓</span><span><b>Schema on every page,</b> and all of it is valid.</span></li>
+    </ul>
+   </div>
+  </div>
+  <div class="panel reveal">
+   <div class="mono">Words Bing can read on each page, before JavaScript</div>
+   <div class="chart" id="chart"></div>
+   <p class="note">The counts are approximate and leave out the menu. Contact is meant to be short, so it’s fine. Playground and Blog are the real problems.</p>
+  </div>
+  <div class="gaps">
+   <div class="gap reveal"><span class="sev h">High</span><h3>13 of 17 sitemap pages have no date</h3>
+    <div class="seg" id="seg" aria-label="4 of 17 pages have a date"></div>
+    <p>Only the 4 blog posts carry a “last updated” date. Bing uses that date to decide what to re-check. Without it, Bing guesses.</p>
+    <p class="fix"><b>Fix:</b> add the real last-changed date to every page in sitemap.xml. <span style="color:var(--soft)">Developer · small job</span></p></div>
+   <div class="gap reveal"><span class="sev h">High</span><h3>Playground looks almost empty to Bing</h3>
+    <p>About 13 readable words, and no main heading. Everything on it is drawn by JavaScript, so one of your best pages is close to invisible to crawlers.</p>
+    <p class="fix"><b>Fix:</b> put a heading and a short paragraph describing the activities directly in the page’s HTML. <span style="color:var(--soft)">Developer · small job</span></p></div>
+   <div class="gap reveal"><span class="sev m">Medium</span><h3>Blog page doesn’t list its posts</h3>
+    <p>About 42 readable words. The post list probably loads by JavaScript. The sitemap still points Bing to the posts, so this hurts less.</p>
+    <p class="fix"><b>Fix:</b> write the list of posts into the HTML of /blog/. <span style="color:var(--soft)">Developer · medium job</span></p></div>
+   <div class="gap reveal"><span class="sev l">Low</span><h3>Students page has no description</h3>
+    <p>Search engines will make up their own snippet for it.</p>
+    <p class="fix"><b>Fix:</b> add one meta description of about 150 characters. <span style="color:var(--soft)">5 minutes</span></p></div>
+  </div>
+  <div class="panel tint reveal" style="margin-top:16px">
+   <div class="mono" style="margin-bottom:6px">Telling Bing when something changes</div>
+   <p style="margin:0">Bing visits on its own schedule, which can be days later. There are two ways to speed it up. <b>By hand:</b> paste a page link into Bing Webmaster Tools → URL Submission. No code, about 30 seconds per page. <b>Automatic:</b> IndexNow, a few lines of code that make the site notify Bing whenever a page is published. It’s about an hour of developer time, and then nobody has to remember. You choose in Chapter 5.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 3 VOICE -->
+<section class="ch" id="voice">
+ <div class="wrap">
+  <div class="chhead reveal"><div class="no">03</div><div class="mono">Your feedback</div><h2>Fixing the “LLMish” voice</h2></div>
+  <div class="fb">
+   <div class="panel tint reveal">
+    <p class="quote">“It sounds too LLMish. Answer a couple of questions in your own words and then ask the LLM to follow that voice.”</p>
+    <div class="mono">Vindhya ma’am · 13 Dec</div>
+    <p style="margin-top:14px;font-size:.95rem;color:var(--mute)">You’re right. The current answers are polished, balanced and a little too tidy, which is exactly how machine writing sounds. A real voice has rhythm, opinions and favourite words. Your method fixes that at the source, so there’s less editing afterwards.</p>
+   </div>
+   <div class="panel reveal">
+    <div class="mono" style="margin-bottom:6px">How we’ll do it</div>
+    <ol class="steps">
+     <li><span><b>Two anchor answers, written by hand.</b> Q2 (talking to your child about AI) for warmth, and Q5 (coding and maths) for plain practicality. Aryan records them as voice notes, as if talking to a parent, then they’re transcribed.</span></li>
+     <li><span><b>A voice guide from those two.</b> Sentence length, favourite words, how answers open, and what we never say.</span></li>
+     <li><span><b>The other nine are rewritten to that guide,</b> then checked side by side against the anchors.</span></li>
+     <li><span><b>You do one red-pen pass.</b> Mark anything that doesn’t sound like Train the Machine.</span></li>
+     <li><span><b>The videos follow.</b> Their scripts come from the answers, so all 11 get new scripts and new narration.</span></li>
+    </ol>
+    <p class="note" style="margin-bottom:0">Your Drive feedback folder is waiting for access approval. Once it opens, everything in it goes into step 3.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 SWOT -->
+<section class="ch" id="swot">
+ <div class="wrap">
+  <div class="chhead reveal"><div class="no">04</div><div class="mono">The honest picture</div><h2>SWOT</h2>
+   <p class="lead">Tap any line to see the evidence behind it.</p></div>
+  <div class="swot" id="swotg"></div>
+ </div>
+</section>
+
+<!-- 5 DECIDE -->
+<section class="ch" id="decide">
+ <div class="wrap">
+  <div class="chhead reveal"><div class="no">05</div><div class="mono">Decision console</div><h2>Seven decisions before launch</h2>
+   <p class="lead">Each one has three options. My recommendation is marked, but the choice is yours. When you’re done, one tap sends your answers to me on WhatsApp. Your choices stay saved on this device if you come back later.</p></div>
+  <div class="dec" id="dec"></div>
+  <div class="panel" style="margin-top:16px">
+   <label for="extra" class="mono" style="display:block;margin-bottom:8px">Anything else? (optional)</label>
+   <textarea id="extra" placeholder="A note for Aryan…"></textarea>
+   <details style="margin-top:10px"><summary style="cursor:pointer;font-size:.9rem;color:var(--mute)">Preview the message</summary><div class="preview" id="preview"></div></details>
+  </div>
+  <div class="send" role="region" aria-label="Send your decisions">
+   <div class="pr"><b id="sendT">0 of 7 decided</b><small id="sendS">Pick an option in each card above</small><div class="meter"><i id="meter"></i></div></div>
+   <button class="btn ghost" id="copy" type="button">Copy</button>
+   <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5 0a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2 4.6 4.6 0 0 0 1 2.5 10.6 10.6 0 0 0 4 3.6c1.5.6 2.1.7 2.8.6a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.4-.3z"/></svg>
+    Send to Aryan</a>
+  </div>
+ </div>
+</section>
+
+<!-- 6 PLAN -->
+<section class="ch" id="plan">
+ <div class="wrap">
+  <div class="chhead reveal"><div class="no">06</div><div class="mono">Next 11 days</div><h2>From today to launch</h2>
+   <p class="lead">This plan assumes my recommended options. If you choose differently, I’ll adjust it the same day.</p></div>
+  <div class="legend2"><span class="who ma">Ma’am</span><span class="who ar">Aryan</span><span class="who dv">Developer</span></div>
+  <div class="plan" id="planlist"></div>
+  <h3 style="margin-top:34px">After launch, in January</h3>
+  <div class="after">
+   <div><b>Automatic Bing pings</b>IndexNow, so new posts reach Bing without anyone remembering.</div>
+   <div><b>30-second video cuts</b>Vertical versions for WhatsApp and Instagram, where parents actually are.</div>
+   <div><b>A monthly AI report</b>Bing AI citations plus Analytics visits from AI assistants, on one page.</div>
+   <div><b>More FAQs, same voice</b>The pipeline is built, so new answers and videos come quickly.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 GLOSSARY -->
+<section class="ch" id="words">
+ <div class="wrap">
+  <div class="chhead reveal"><div class="no">07</div><div class="mono">Plain words</div><h2>Glossary</h2></div>
+  <div class="gl" id="gl"></div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>Prepared by Aryan Tikoo for Train the Machine · 14 Dec 2026</span>
+  <span><a href="/">FAQ preview</a> · <a href="https://github.com/tikooaryan/trainthemachine-faq">Source and notes on GitHub</a></span>
+ </div>
+</footer>
+
+<script>
+/* Clay: a tiny, dependency-free WebGL renderer for soft "clay" 3D scenes.
+   Each scene is a signed-distance function (SDF) written in GLSL and drawn by ray marching,
+   so it stays sharp at any screen size and weighs a few KB. */
+(function(){
+const HEAD=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 uRes;uniform float uT;uniform vec3 uCam;uniform vec3 uTa;uniform float uFl;
+float sdSphere(vec3 p,float r){return length(p)-r;}
+float sdRBox(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
+float sdCapsule(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-r;}
+float sdCylZ(vec3 p,float r,float h,float rr){vec2 d=vec2(length(p.xy)-r+rr,abs(p.z)-h+rr);return min(max(d.x,d.y),0.)+length(max(d,0.))-rr;}
+float sdCylY(vec3 p,float r,float h,float rr){vec2 d=vec2(length(p.xz)-r+rr,abs(p.y)-h+rr);return min(max(d.x,d.y),0.)+length(max(d,0.))-rr;}
+float sdTorus(vec3 p,vec2 t){vec2 q=vec2(length(p.xz)-t.x,p.y);return length(q)-t.y;}
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+vec2 U(vec2 a,vec2 b){return a.x<b.x?a:b;}
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+vec3 srgb(vec3 c){return pow(c,vec3(2.2));}
+`;
+const TAIL=`
+vec2 world(vec3 p){vec2 r=map(p);if(p.y<r.x)r=vec2(p.y,0.);return r;}
+vec2 march(vec3 ro,vec3 rd){float t=.05;float m=-1.;for(int i=0;i<96;i++){vec2 h=world(ro+rd*t);if(h.x<.0012*t){m=h.y;break;}t+=h.x;if(t>40.)break;}return vec2(t,m);}
+vec3 nrm(vec3 p){vec2 e=vec2(1.,-1.)*.0015;return normalize(e.xyy*world(p+e.xyy).x+e.yyx*world(p+e.yyx).x+e.yxy*world(p+e.yxy).x+e.xxx*world(p+e.xxx).x);}
+float shadow(vec3 ro,vec3 rd){float r=1.,t=.03;for(int i=0;i<36;i++){float h=map(ro+rd*t).x;r=min(r,9.*h/t);t+=clamp(h,.02,.35);if(r<.002||t>9.)break;}return clamp(r,0.,1.);}
+float ao(vec3 p,vec3 n){float o=0.,s=1.;for(int i=1;i<=5;i++){float h=.05*float(i)+.02;o+=(h-world(p+n*h).x)*s;s*=.72;}return clamp(1.-1.5*o,0.,1.);}
+void main(){
+ vec2 q=(gl_FragCoord.xy*2.-uRes)/uRes.y;
+ vec3 ww=normalize(uTa-uCam),uu=normalize(cross(ww,vec3(0,1,0))),vv=cross(uu,ww);
+ vec3 rd=normalize(q.x*uu+q.y*vv+uFl*ww);
+ vec2 h=march(uCam,rd);vec3 col=vec3(1.);
+ if(h.y>=0.){
+  vec3 p=uCam+rd*h.x;vec3 n=nrm(p);vec3 L=normalize(vec3(-.55,1.,.45));
+  float sh=shadow(p+n*.004,L);float oc=ao(p,n);
+  if(h.y<.5){
+   float lit=min(sh,1.)*oc;
+   col=mix(srgb(vec3(.80,.83,.93)),vec3(1.),lit*.92+.08*smoothstep(0.,1.,lit));
+   col=mix(col,vec3(1.),smoothstep(9.,22.,h.x));
+  }else{
+   vec3 base=srgb(matCol(h.y,p));
+   float dif=clamp((dot(n,L)+.25)/1.25,0.,1.);
+   float amb=.55+.45*n.y;
+   float bou=clamp(-n.y,0.,1.)*.35+clamp(1.-p.y*1.4,0.,1.)*.06;
+   float fre=pow(1.-max(dot(n,-rd),0.),3.);
+   vec3 H=normalize(L-rd);float sp=pow(max(dot(n,H),0.),24.)*.10*sh;
+   vec3 lin=vec3(1.03,1.,.96)*dif*(.25+.75*sh)*1.05+vec3(.86,.9,1.)*amb*.42*oc+vec3(1.)*bou*oc;
+   col=base*lin+sp+fre*.18*oc*vec3(.9,.93,1.);
+   if(h.y>19.5)col=base*(.82+.3*dif)+fre*.25*vec3(1.,.9,.6);
+  }
+ }
+ col=pow(clamp(col,0.,1.),vec3(1./2.2));
+ gl_FragColor=vec4(col,1.);
+}`;
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+
+function Clay(canvas,o){
+ const gl=canvas.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:false,powerPreference:'low-power'});
+ if(!gl) throw new Error('nogl');
+ let decl='';for(const k in o.uniforms){const v=o.uniforms[k];const n=Array.isArray(v)?v.length:1;decl+='uniform '+(n===1?'float':'vec'+n)+' '+k+';\n';}
+ const src=HEAD+decl+o.glsl+TAIL;
+ function sh(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x;}
+ let loc={};
+ /* setup(): compile the shaders and upload the one big triangle. Runs at start, and again if the GPU context is restored. */
+ function setup(){
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,src));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));
+  gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  loc={};['uRes','uT','uCam','uTa','uFl',...Object.keys(o.uniforms)].forEach(k=>loc[k]=gl.getUniformLocation(pr,k));
+ }
+ setup();
+ const S={u:Object.assign({},o.uniforms),cam:o.cam.pos.slice(),ta:o.cam.target.slice(),fl:o.cam.fl,t:0,scale:1,W:0,H:0,dead:false,lost:false};
+ function fitCam(){const asp=S.W/Math.max(S.H,1),k=Math.max(.62,Math.min(1,asp/(o.cam.aspect||1.6)));S.flNow=S.fl*k;S.lift=(o.cam.lift||0)*(1-k)/.38;}
+ function resize(){const r=canvas.getBoundingClientRect();if(!r.width)return;S.W=r.width;S.H=r.height;const d=Math.min(Math.max(window.devicePixelRatio||1,1.5),2)*S.scale;canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);fitCam();draw();}
+ function setU(k,v){const l=loc[k];if(!l)return;if(Array.isArray(v)){if(v.length===2)gl.uniform2fv(l,v);else if(v.length===3)gl.uniform3fv(l,v);else gl.uniform4fv(l,v);}else gl.uniform1f(l,v);}
+ function draw(){if(S.dead||S.lost||!canvas.width)return;gl.viewport(0,0,canvas.width,canvas.height);gl.uniform2f(loc.uRes,canvas.width,canvas.height);gl.uniform1f(loc.uT,S.t);gl.uniform3fv(loc.uCam,S.cam);gl.uniform3fv(loc.uTa,[S.ta[0],S.ta[1]+(S.lift||0),S.ta[2]]);gl.uniform1f(loc.uFl,S.flNow||S.fl);for(const k in S.u)setU(k,S.u[k]);gl.drawArrays(gl.TRIANGLES,0,3);}
+ let raf=0,last=0,slow=0,tick=null,failT=0;
+ function loop(now){raf=0;if(S.dead||S.lost)return;const dt=last?Math.min((now-last)/1000,.05):.016;last=now;S.t+=dt;const more=tick?tick(S.t,dt):false;draw();
+  if(dt>.045)slow++;else slow=Math.max(0,slow-1);if(slow>8&&S.scale>.55){S.scale-=.15;slow=0;resize();}
+  if(more)raf=requestAnimationFrame(loop);else last=0;}
+ /* If the browser takes the GPU context away (low memory, sleep, driver reset), ask for it back.
+    If it is not back within 1.5 s, fire 'clayfail' so the page can restart the scene or fall back. */
+ function fail(){canvas.dispatchEvent(new CustomEvent('clayfail',{bubbles:true}));}
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();S.lost=true;if(raf){cancelAnimationFrame(raf);raf=0;}last=0;
+  if(!S.dead){clearTimeout(failT);failT=setTimeout(()=>{if(S.lost&&!S.dead)fail();},1500);}},false);
+ canvas.addEventListener('webglcontextrestored',()=>{if(S.dead)return;clearTimeout(failT);S.lost=false;try{setup();resize();draw();if(tick&&!raf)raf=requestAnimationFrame(loop);}catch(e){fail();}},false);
+ const api={
+  set(k,v){S.u[k]=v;},get(k){return S.u[k];},
+  camera(pos,ta,fl){S.cam=pos.slice();S.ta=ta.slice();if(fl)S.fl=fl;fitCam();},
+  draw,resize,
+  run(fn){tick=fn;if(!raf&&!S.lost&&!S.dead)raf=requestAnimationFrame(loop);},
+  project(P){const c=S.cam,t=[S.ta[0],S.ta[1]+(S.lift||0),S.ta[2]];let w=[t[0]-c[0],t[1]-c[1],t[2]-c[2]];let l=Math.hypot(...w);w=w.map(x=>x/l);let u=[-w[2],0,w[0]];l=Math.hypot(...u);u=u.map(x=>x/l);
+   const v=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const d=[P[0]-c[0],P[1]-c[1],P[2]-c[2]];
+   const x=d[0]*u[0]+d[1]*u[1]+d[2]*u[2],y=d[0]*v[0]+d[1]*v[1]+d[2]*v[2],z=d[0]*w[0]+d[1]*w[1]+d[2]*w[2];const f=S.flNow||S.fl;
+   return {x:S.W/2+x/z*f*S.H/2,y:S.H/2-y/z*f*S.H/2};},
+  get W(){return S.W},get H(){return S.H},get lost(){return S.lost},
+  destroy(){S.dead=true;clearTimeout(failT);if(raf)cancelAnimationFrame(raf);ro.disconnect();const e=gl.getExtension('WEBGL_lose_context');if(e)e.loseContext();}
+ };
+ const ro=new ResizeObserver(resize);ro.observe(canvas);resize();
+ return api;
+}
+window.Clay=Clay;
+window.Clay.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.Clay.ease=(a,b,k)=>a+(b-a)*k;
+})();
+
+</script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- countdown and progress ---------- */
+const LAUNCH=new Date('2026-12-25T00:00:00+05:30');
+const days=Math.max(0,Math.ceil((LAUNCH-Date.now())/864e5));
+$('#count').innerHTML=days>0?'<b>'+days+'</b> day'+(days===1?'':'s')+' to launch':'<b>Launch</b> day';
+const secs=$$('section.ch'),links=$$('.chap a');
+function onScroll(){const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);$('#prog').style.width=(p*100)+'%';
+ let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)cur=i;});links.forEach((a,i)=>a.classList.toggle('on',i===cur));}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- 1 timeline ---------- */
+const IC={
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+ code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>',
+ play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+ cube:'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ ship:'<path d="M5 15l7-12 7 12"/><path d="M3 19h18M8 15h8"/>'};
+const TL=[
+ ['chat','The answers','11 questions that stop a parent, teacher or school from saying yes, answered in Train the Machine’s blog voice. There’s a new one on how to talk to your child about AI, with conversation cards.','A page that handles objections before they reach your inbox. Every answer ends with a button to the right course or page.'],
+ ['code','Built for search and AI','The answers are written into the page itself, not loaded later. FAQ schema tells Google what each question is, and link-preview tags give it a proper card on WhatsApp.','Google, Bing and AI assistants can read, index and quote it. It’s ready for trainthemachine.com/faq/.'],
+ ['play','11 narrated videos','About a minute each, 14 minutes in total, full HD with subtitles. The narration is an AI voice, with every frame drawn in code.','Parents who won’t read will watch. The same videos can be cut for WhatsApp and Instagram.'],
+ ['cube','9 hands-on 3D scenes','“Now try it yourself” under each answer: pick the next word like ChatGPT, teach a taxi app rush hour, guide a robot across a river, and more.','The FAQ shows the product promise, learning by doing, instead of just describing it.'],
+ ['shield','Hardened for real phones','Scenes run only when visible and repair themselves if the phone drops the graphics. It respects “reduce motion”, and has a proper link preview, icon and error page.','It won’t break in front of a parent on a cheap phone. Tested at laptop and phone sizes.'],
+ ['ship','Shared, documented, ready to hand over','A live preview link, a GitHub page with notes and diagrams, and a drop-in folder your developer can upload in about 10 minutes.','No lock-in, no tool fees. The preview is hidden from Google, so it never competes with your real domain.']];
+$('#tl').innerHTML=TL.map((t,i)=>`<div class="ti reveal"><div class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[t[0]]}</svg></div>
+ <div class="card"><div class="mono">Step ${i+1}</div><h3>${t[1]}</h3><div class="two"><div><div class="lbl">What it is</div><p>${t[2]}</p></div><div class="gives"><div class="lbl">What it gives you</div><p>${t[3]}</p></div></div>
+ ${i===5?'<div class="links"><a href="/" target="_blank" rel="noopener">Open the FAQ preview →</a> · <a href="https://github.com/tikooaryan/trainthemachine-faq" target="_blank" rel="noopener">GitHub notes →</a></div>':''}</div></div>`).join('');
+
+/* ---------- 2 chart ---------- */
+const PG=[['Home',1313],['Courses',1013],['Teachers',995],['Labs',922],['Students',708],['For schools',615],['Contact',48,'na'],['Blog',42,'low'],['Playground',13,'low']];
+$('#chart').innerHTML=PG.map(p=>`<div class="row ${p[2]||''}"><span>${p[0]}</span><div class="track"><div class="fill" data-w="${Math.max(1.2,p[1]/1400*100)}"></div></div><span class="v">${p[1].toLocaleString('en-IN')}</span></div>`).join('');
+$('#seg').innerHTML=Array.from({length:17},(_,i)=>`<i class="${i>=13?'y':''}"></i>`).join('');
+
+/* ---------- 4 SWOT ---------- */
+const SW=[['s','Strengths','Inside the work',[
+  ['A format you called unique','Your words: “unique from the boring FAQs on most sites.” Answer, video and hands-on scene together is rare in Indian ed-tech FAQs.'],
+  ['Readable by search and AI','All 11 answers are in the page HTML with FAQPage schema. No JavaScript is needed to read them, which is exactly what Bing rewards.'],
+  ['Proves the product','9 scenes let visitors train, test and fix small models inside the FAQ. That’s the course idea in miniature.'],
+  ['Zero tool cost, fully reusable','The videos, 3D and page are all code on GitHub. A new FAQ or video uses the same pipeline.']]],
+ ['w','Weaknesses','Inside the work',[
+  ['The voice sounds machine-written','Your feedback, and it’s fair. It’s fixable through the two-anchor method in Chapter 3.'],
+  ['Q7 claim not yet confirmed','The answer says students learn how tools like ChatGPT work. Only you can confirm the syllabus covers it.'],
+  ['Not on your domain yet','The preview is deliberately hidden from Google. Until it’s at trainthemachine.com/faq/, it brings no search value.'],
+  ['Gaps on the main site','13 sitemap pages have no dates, Playground has about 13 readable words, and Blog about 42 (Chapter 2).']]],
+ ['o','Opportunities','Outside, to grab',[
+  ['Getting cited in AI answers','Copilot answers draw on Bing’s index, and Bing’s AI Performance report now shows citations per page. That’s an early, measurable edge.'],
+  ['Videos where parents already are','30-second vertical cuts for WhatsApp groups and Instagram, made from videos that already exist.'],
+  ['Schools and the new CBSE AI curriculum','The Q6 answer and its scene are ready-made material for school pitches.'],
+  ['A growing FAQ library','Each new question parents ask becomes a page, a video and a scene. The process is now repeatable.']]],
+ ['t','Threats','Outside, to watch',[
+  ['The 25 December deadline','The voice rewrite feeds the video re-narration, so any delay in the two anchor answers pushes everything back.'],
+  ['AI search changes fast','How ChatGPT and Copilot choose sources keeps shifting. What works today may need adjusting within months.'],
+  ['Strong free alternatives','Code.org, Common Sense Media and Google’s Teachable Machine are free. Q11 answers this, but the gap has to stay obvious.'],
+  ['Synthetic voice and trust','Some parents may find an AI narrator cold. That’s why the narration option is a decision in Chapter 5.']]]];
+$('#swotg').innerHTML=SW.map(q=>`<div class="q ${q[0]} reveal"><h3>${q[1]} <span>${q[2]}</span></h3>${q[3].map(it=>`<div class="it"><button type="button" aria-expanded="false">${it[0]}</button><div class="ev"><div><p>${it[1]}</p></div></div></div>`).join('')}</div>`).join('');
+
+/* ---------- glossary ---------- */
+const GL=[['Sitemap','A list of every page on the site that you hand to search engines, so they don’t miss any.'],
+ ['lastmod','The “last updated” date next to each page in the sitemap. Bing uses it to decide what to re-check.'],
+ ['robots.txt','A small file that tells crawlers which parts of the site they may visit.'],
+ ['Schema (JSON-LD)','Hidden labels in a page that tell search engines “this is a question, this is its answer”.'],
+ ['Before JavaScript','What a page contains when it first arrives, before any code runs. Crawlers mostly read this version.'],
+ ['IndexNow','A free way for a site to tell Bing, the moment a page changes, “come and look”.'],
+ ['URL Submission','The same message, sent by hand: paste a link into Bing Webmaster Tools.'],
+ ['GEO','Generative Engine Optimisation: making content easy for AI assistants to find, trust and cite.'],
+ ['AI Performance report','A report in Bing Webmaster Tools showing how often your pages are cited in Copilot and Bing’s AI answers.'],
+ ['noindex','A tag telling search engines not to list a page. The preview uses it on purpose.']];
+$('#gl').innerHTML=GL.map(g=>`<div class="it"><button type="button" aria-expanded="false">${g[0]}</button><div class="ev"><div><p>${g[1]}</p></div></div></div>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('.it>button');if(!b)return;const it=b.parentElement;const o=it.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+
+/* ---------- 5 decisions ---------- */
+const DEC=[
+ {id:'voice',t:'Whose voice should the answers speak in?',by:'Decide today',p:'This sets the tone of the whole site’s FAQ, and of the video scripts that follow from it.',rec:0,
+  o:[['Aryan writes 2 anchor answers','What you suggested. It’s the fastest, and you still do one red-pen pass.','voice: Aryan writes 2 anchors, I red-pen'],
+     ['You write 1 anchor answer','The most authentic Train the Machine voice. It needs about 30 minutes of your time.','voice: I write 1 anchor'],
+     ['One each','Your voice plus Aryan’s. The richest guide, slightly slower.','voice: one anchor each']],
+  why:'You asked for this method yourself, and it starts today. If you have 30 minutes, adding one of your own (option 3) makes the voice guide stronger.'},
+ {id:'video',t:'Who narrates the videos?',by:'Decide by 16 Dec',p:'The scripts change with the new voice, so the narration gets redone either way.',rec:0,
+  o:[['AI voice, re-made from new scripts','Ready in about 2–3 days, consistent across all 11. The page will say it’s an AI voice.','videos: AI voice, new scripts'],
+     ['Aryan records all 11','The most human option. About 14 minutes of clean recording, plus re-timing, so 4–5 days.','videos: Aryan records all'],
+     ['Human for Q1 and Q2, AI for the rest','A human voice where most parents start, AI elsewhere. The voices will be mixed.','videos: human Q1–Q2, AI rest']],
+  why:'Option 1 makes 25 Dec safely. Human narration is better, and it can replace the AI voice after launch without changing anything else.'},
+ {id:'live',t:'When does the FAQ go live on trainthemachine.com/faq/?',by:'Decide by 18 Dec',p:'It only starts earning search and AI visibility once it’s on your domain.',rec:0,
+  o:[['Before 25 Dec, after the voice fix','Ready for launch traffic, and it sounds like you.','go-live: before 25 Dec, after voice fix'],
+     ['Now, as it is','Google and Bing start indexing sooner, but the “LLMish” version goes public.','go-live: now, fix voice later'],
+     ['In January','No rush, but it misses launch-week visitors.','go-live: January']],
+  why:'Launch week is when the most parents will ask these questions. A few days’ wait for the right voice is worth it.'},
+ {id:'bing',t:'How do we tell Bing about new pages?',by:'Decide by 18 Dec',p:'Without this, Bing visits on its own schedule, sometimes days later.',rec:2,
+  o:[['By hand (URL Submission)','No developer work. Someone pastes each new link into Bing Webmaster Tools.','Bing: by hand'],
+     ['Automatic (IndexNow)','About an hour of developer time once, then it runs by itself.','Bing: automatic IndexNow now'],
+     ['By hand now, automatic in January','Zero developer load before launch, then set and forget.','Bing: by hand now, IndexNow in Jan']],
+  why:'Before launch your developer’s time goes to the site fixes. Pasting a few links by hand covers launch week easily.'},
+ {id:'fixes',t:'Which site fixes happen before launch?',by:'Decide by 16 Dec',p:'These are the four gaps from the Bing report in Chapter 2.',rec:1,
+  o:[['All four','Sitemap dates, Playground text, Blog list and Students description. Roughly half a day of developer time.','fixes: all four'],
+     ['The two big ones, plus the 5-minute one','Sitemap dates, Playground text and Students description. Blog list waits for January.','fixes: sitemap dates + Playground + Students desc'],
+     ['After launch','Nothing changes now. The gaps stay through launch week.','fixes: after launch']],
+  why:'Sitemap dates and Playground cover most of the problem for little work. If your developer has time, do all four. Time estimates are rough.'},
+ {id:'measure',t:'How do we measure results?',by:'Decide by 20 Dec',p:'Without numbers, nobody can say whether the FAQ is working.',rec:0,
+  o:[['Analytics + Bing AI report, Aryan gets view access','An “AI assistants” channel in Google Analytics, plus Bing’s AI Performance report. One short report a month.','measure: GA AI channel + Bing AI report, Aryan view access'],
+     ['Google Analytics only','Visits, including from AI assistants, but no citation data.','measure: GA only'],
+     ['Later','Set up after launch, so launch-week data is lost.','measure: later']],
+  why:'View access lets Aryan prepare the monthly numbers without you doing anything, and nothing can be changed with it.'},
+ {id:'q7',t:'Q7 says students learn how tools like ChatGPT work. Is that right?',by:'Decide by 20 Dec',p:'Only you know the syllabus, so there’s no recommendation here.',rec:-1,
+  o:[['Yes, the course covers it','Keep the answer as it is.','Q7: confirmed'],
+     ['Partly, soften the line','Aryan rewrites it to match what the course really covers.','Q7: soften'],
+     ['No, remove the claim','Aryan rewrites the answer around what the course does cover.','Q7: remove claim']],
+  why:''}];
+const choice=store.get('ttm-brief-choices')||{};
+const decEl=$('#dec');
+decEl.innerHTML=DEC.map((d,i)=>`<div class="dcard reveal" data-id="${d.id}"><div class="dtop"><span class="dn">${String(i+1).padStart(2,'0')}</span><h3>${d.t}</h3><span class="by">${d.by}</span></div><p>${d.p}</p>
+ <div class="opts" role="group" aria-label="${d.t}">${d.o.map((o,j)=>`<button type="button" class="opt" data-j="${j}" aria-pressed="false">${j===d.rec?'<span class="rec">Recommended</span>':''}<b>${o[0]}</b><span>${o[1]}</span></button>`).join('')}</div>
+ ${d.why?`<div class="why2"><b>Why the recommendation:</b> ${d.why}</div>`:''}</div>`).join('');
+function render(){let n=0;DEC.forEach(d=>{const card=decEl.querySelector(`[data-id="${d.id}"]`);const c=choice[d.id];if(c!=null)n++;card.classList.toggle('done',c!=null);
+  $$('.opt',card).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.j===c)));});
+ $('#sendT').textContent=n+' of '+DEC.length+' decided';$('#meter').style.width=(n/DEC.length*100)+'%';
+ $('#sendS').textContent=n===DEC.length?'All set. Send them over.':n?'You can send now, or finish the rest first':'Pick an option in each card above';
+ const msg=buildMsg();$('#preview').textContent=msg||'(nothing chosen yet)';
+ const wa=$('#wa');if(n){wa.href='https://wa.me/?text='+encodeURIComponent(msg);wa.setAttribute('aria-disabled','false');}else{wa.href='#';wa.setAttribute('aria-disabled','true');}}
+function buildMsg(){const lines=DEC.map((d,i)=>{const c=choice[d.id];if(c==null)return null;return (i+1)+'. '+d.o[c][2]+(c===d.rec?' ✓':'');}).filter(Boolean);
+ if(!lines.length)return '';const ex=$('#extra').value.trim();
+ return 'Hi Aryan, my decisions from the FAQ briefing:\n\n'+lines.join('\n')+(lines.length<DEC.length?'\n\n(Still to decide: '+DEC.filter(d=>choice[d.id]==null).map(d=>d.id).join(', ')+')':'')+(ex?'\n\nNote: '+ex:'');}
+decEl.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const id=b.closest('.dcard').dataset.id;const j=+b.dataset.j;choice[id]=choice[id]===j?null:j;if(choice[id]==null)delete choice[id];store.set('ttm-brief-choices',choice);render();});
+$('#extra').value=store.get('ttm-brief-note')||'';
+$('#extra').addEventListener('input',()=>{store.set('ttm-brief-note',$('#extra').value);render();});
+$('#copy').addEventListener('click',async()=>{const m=buildMsg();if(!m)return;try{await navigator.clipboard.writeText(m);$('#copy').textContent='Copied';}catch(e){$('#preview').closest('details').open=true;$('#copy').textContent='Select the preview';}setTimeout(()=>$('#copy').textContent='Copy',1800);});
+render();
+
+/* ---------- 6 plan ---------- */
+const PL=[
+ ['2026-12-14','Mon 14','Today',[['ma','Make the 7 decisions above and send them'],['ma','Paste the 6 main pages into Bing → URL Submission (about 10 minutes)'],['ar','Record the 2 anchor answers (Q2, Q5) as voice notes']]],
+ ['2026-12-15','Tue 15','',[['ar','Turn the anchors into a voice guide, then rewrite the other 9 answers'],['ma','Approve the Drive access so your written feedback goes in too']]],
+ ['2026-12-16','Wed 16','',[['ma','Red-pen pass on all 11 answers, and confirm Q7'],['dv','Sitemap dates, Playground heading and text, Students description']]],
+ ['2026-12-17','Thu 17 – Sat 19','',[['ar','New video scripts, new narration, re-render all 11 videos'],['dv','Blog post list in the HTML (if you chose “all four”)']]],
+ ['2026-12-20','Sun 20','',[['ma','Final look at the page and the videos'],['ar','Set up the “AI assistants” channel in Google Analytics']]],
+ ['2026-12-21','Mon 21','',[['dv','Upload the /faq/ folder, add it to the sitemap and the site menu'],['ma','Submit /faq/ in Search Console and Bing']]],
+ ['2026-12-22','Tue 22 – Wed 24','Buffer',[['ar','Check on real phones, check the WhatsApp link preview, fix anything that slipped']]],
+ ['2026-12-25','Fri 25','Launch',[['all','Train the Machine goes live, with the FAQ ready for launch-week questions']]]];
+const todayKey=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+const NM={ma:'Ma’am',ar:'Aryan',dv:'Developer',all:'Everyone'};
+$('#planlist').innerHTML=PL.map(r=>`<div class="day reveal ${r[2]==='Launch'?'launch':''} ${r[0]===todayKey?'today':''}"><div class="when">${r[1]}<small>${r[0]===todayKey?'Today':r[2]}</small></div><div class="tasks">${r[3].map(t=>`<div class="task"><span class="who ${t[0]}">${NM[t[0]]}</span><span>${t[1]}</span></div>`).join('')}</div></div>`).join('');
+
+/* ---------- reveal + counters + chart ---------- */
+function count(el){const n=+el.dataset.n,s=el.dataset.s||'';if(RM||!n){el.textContent=s+n;return;}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1100);el.textContent=s+Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);})(t0);}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+ $$('[data-n]',el).forEach(count);$$('.fill',el).forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(el);}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+$$('.reveal').forEach(el=>RM?(el.classList.add('in'),$$('[data-n]',el).forEach(count),$$('.fill',el).forEach(f=>f.style.width=f.dataset.w+'%')):io.observe(el));
+$$('.panel').forEach(p=>{if(!p.classList.contains('reveal')&&$('.fill',p))io.observe(p);});
+
+/* ---------- hero 3D ---------- */
+const fig=$('#hero3d');
+const NODES=[['Google'],['Bing'],['Copilot'],['ChatGPT']].map((n,i)=>{const a=Math.PI*(.15+.7*i/3);return {name:n[0],p:[-Math.cos(a)*3.0,0,-Math.sin(a)*2.55-.15]};});
+let hero=null;
+try{
+ hero=Clay($('canvas',fig),{cam:{pos:[0,5.0,5.2],target:[0,.12,-.95],fl:2.85,aspect:1.33,lift:.1},uniforms:{uMove:RM?0:1,uPulse:[0,0,0,0]},glsl:`
+vec3 node(float fi){float a=3.14159*(.15+.7*fi/3.);return vec3(-cos(a)*3.0,0.,-sin(a)*2.55-.15);}
+vec2 map(vec3 p){vec2 r=vec2(1e5,-1.);
+ vec3 q=p-vec3(0.,.5,.45);
+ r=U(r,vec2(sdRBox(q,vec3(.95,.48,.42),.2),1.));
+ r=U(r,vec2(sdRBox(q-vec3(0.,.04,.42),vec3(.72,.3,.025),.03),2.));
+ r=U(r,vec2(sdRBox(p-vec3(0.,.02,.45),vec3(1.25,.02,.75),.02),8.));
+ for(int i=0;i<4;i++){float fi=float(i);vec3 n=node(fi);
+  float pu=uPulse[i];
+  r=U(r,vec2(sdCylY(p-vec3(n.x,.3,n.z),.34,.3,.1),3.+fi));
+  r=U(r,vec2(sdSphere(p-vec3(n.x,.86+pu*.08,n.z),.25+pu*.04),3.+fi));
+  vec3 a=vec3(0.,.24,-.05),b=vec3(n.x,.24,n.z);
+  r=U(r,vec2(sdCapsule(p,a,b,.028),7.));
+  float k=fract(uT*.3+fi*.27);
+  r=U(r,vec2(sdSphere(p-mix(a,b,k)-vec3(0.,.04,0.),.085*uMove),20.));
+ }
+ return r;}
+vec3 matCol(float id,vec3 p){
+ if(id<1.5)return vec3(.95,.95,.99);
+ if(id<2.5){float l=step(.55,fract(p.y*8.5+.2))*step(abs(p.x),.52);return mix(vec3(.16,.19,.32),vec3(.48,.56,.95),l*.75);}
+ if(id<3.5)return vec3(.30,.66,.42);
+ if(id<4.5)return vec3(.18,.62,.74);
+ if(id<5.5)return vec3(.56,.42,.86);
+ if(id<6.5)return vec3(.27,.29,.36);
+ if(id<7.5)return vec3(.80,.82,.90);
+ if(id<8.5)return vec3(.90,.91,.97);
+ return vec3(1.,.80,.18);}`});
+ const lb=$('.labels',fig);
+ const site=document.createElement('div');site.className='pin main';site.textContent='trainthemachine.com';lb.appendChild(site);
+ const pins=NODES.map(n=>{const d=document.createElement('div');d.className='pin';d.textContent=n.name;lb.appendChild(d);return d;});
+ function place(){const s=hero.project([0,1.2,.45]);site.style.left=s.x+'px';site.style.top=s.y+'px';
+  NODES.forEach((n,i)=>{const s=hero.project([n.p[0],1.28,n.p[2]]);pins[i].style.left=s.x+'px';pins[i].style.top=s.y+'px';});}
+ let vis=true;
+ const pulse=[0,0,0,0];
+ function tick(t,dt){for(let i=0;i<4;i++){const k=((t*.3+i*.27)%1);pulse[i]=k>.93?(k-.93)/.07:Math.max(0,pulse[i]-dt*2.2);}hero.set('uPulse',pulse.slice());place();return vis&&!RM;}
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!RM)hero.run(tick);},{threshold:.01}).observe(fig);
+ new ResizeObserver(place).observe(fig);
+ if(RM){hero.draw();place();$('#hudT').textContent='Still';}else hero.run(tick);
+ fig.addEventListener('clayfail',()=>{fig.classList.add('nogl');try{hero.destroy();}catch(e){}});
+}catch(e){fig.classList.add('nogl');}
+})();
+</script>
+</body>
+</html>
